@@ -11,7 +11,9 @@ SAMPLES = Path(__file__).resolve().parents[1] / "samples"
 class MeshFitTests(unittest.TestCase):
     def test_known_offsets(self):
         reference = load_obj(SAMPLES / "reference.obj")
-        report = summarize(vertex_errors(reference, load_obj(SAMPLES / "fitted.obj")))
+        errors = vertex_errors(reference, load_obj(SAMPLES / "fitted.obj"))
+        self.assertEqual(errors, [0.0] * 4 + [0.2, 0.1] + [0.0] * 3)
+        report = summarize(errors)
         self.assertEqual(report["vertex_count"], 9)
         self.assertEqual(report["worst_vertex"], 5)
         self.assertAlmostEqual(report["mean_error"], 0.3 / 9)
@@ -25,8 +27,10 @@ class MeshFitTests(unittest.TestCase):
 
     def test_topology_mismatch(self):
         reference = load_obj(SAMPLES / "reference.obj")
-        fitted = load_obj(SAMPLES / "fitted.obj")
-        fitted.faces[0] = (1, 5, 2)
+        fitted = load_obj(SAMPLES / "reversed-face.obj")
+        self.assertEqual(reference.vertices, fitted.vertices)
+        self.assertEqual(reference.faces[1:], fitted.faces[1:])
+        self.assertEqual(fitted.faces[0], (1, 5, 2))
         with self.assertRaisesRegex(ValueError, "topology differs"):
             vertex_errors(reference, fitted)
 

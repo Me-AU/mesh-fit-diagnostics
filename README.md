@@ -1,28 +1,42 @@
 # Mesh Fit Diagnostics
 
-Measure where two aligned meshes differ. The CLI reports per-vertex Euclidean displacement and a summary, so a localized error stays visible even if the average is small.
+**Which vertex moved the most?** Compare two aligned OBJ meshes, measure displacement at corresponding vertices and export a CSV to locate the difference. I built this standalone example to illustrate a question from my [geometry work at GeMorph](https://github.com/Me-AU/GeMorph#how-the-work-fits-together).
 
-![Reference mesh, perturbed fit, and heatmap for a generated surface](assets/mesh-fit-preview.png)
+![A reference surface and its perturbed fit look similar at first glance. The bright spot on the error map identifies the displaced region.](assets/mesh-fit-preview.png)
 
-The figure shows a larger synthetic surface with a single known deformation. The two sample OBJ files below use a small grid with known shifts, so you can check the result by hand.
+*On this synthetic 1,089-point surface, the peak displacement is 0.22 while the mean is 0.013. Most vertices barely move, so the average hides the size of the local change.*
 
 ## Run it
 
-Python 3.10+ is enough for the CLI. Run these commands from the repository root.
+The CLI needs Python 3.10 or later and the standard library. From the repository root, compare the nine-point fixtures below. They use a smaller grid than the figure so you can check the arithmetic yourself.
 
 ```sh
 python mesh_fit.py samples/reference.obj samples/fitted.obj --csv errors.csv
 ```
 
-The example has nine vertices, with displacements of `0.20` and `0.10` at vertices 5 and 6. The expected mean is about `0.0333`, RMSE is about `0.0745`, and nearest-rank p95 and maximum are both `0.20`. Distances use the coordinate units of the input meshes.
+| Vertex in the OBJ file | Displacement |
+|---|---:|
+| 5 | 0.20 |
+| 6 | 0.10 |
+| Other seven vertices | 0.00 each |
 
-Pass aligned OBJ meshes with the same vertex order and ordered face topology. The CLI checks vertex count and face topology and returns a nonzero exit status for mismatches. Geometric alignment and establishing correspondence are separate steps.
+The mean is `(0.20 + 0.10) / 9 ≈ 0.0333`. The JSON summary also reports an RMSE of about `0.0745`, nearest-rank p95 of `0.20` and worst vertex `5`. The CSV preserves the one-based vertex order. All distances use the original coordinate units.
 
-Run `python -m unittest discover -s tests` to verify the known offsets, identical inputs, mismatched topology, and OBJ index handling.
+## Try a topology mismatch
+
+[The mismatch fixture](samples/reversed-face.obj) has the same coordinates as the reference. Only the first face changes, from `1 2 5` to `1 5 2`.
+
+```sh
+python mesh_fit.py samples/reference.obj samples/reversed-face.obj
+```
+
+Expect exit code `1` and `ordered face topology differs`. Comparing only coordinates would produce a reassuring zero even though the first triangle's winding changed.
+
+The tool checks vertex count and exact ordered face lists. It assumes the same frame, scale and vertex correspondence. You must align the meshes and establish correspondence separately. Run `python -m unittest discover -s tests` to check the fixtures and OBJ index handling.
 
 ## Reproduce the figure
 
-The plot uses NumPy and Matplotlib. It generates its own surface and checks the displacement at each vertex against the injected deformation.
+With NumPy and Matplotlib installed, run the following command. The generator checks the displacement at each vertex against the known perturbation before writing [the figure](assets/mesh-fit-preview.png).
 
 ```sh
 python mesh-fit-preview.py
