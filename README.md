@@ -1,8 +1,8 @@
 # Mesh Fit Diagnostics
 
-Our team at [GeMorph](https://github.com/Me-AU/GeMorph) needed to see where a 3D reconstruction departed from its reference. A mean displacement of 0.013 sounds small. On the synthetic surface below, the peak is nearly seventeen times that size.
+I built this Python tool to show my [GeMorph](https://github.com/Me-AU/GeMorph) teammates exactly where a reconstructed surface departed from its reference.
 
-I built this Python tool to compare aligned OBJ meshes vertex by vertex and export the distances as a CSV. **[Change the shape in the interactive viewer](https://me-au.github.io/engineering-case-studies/geometry.html)** to see what moves the mean.
+Give it two aligned OBJ files with corresponding vertices. It measures each displacement and writes a CSV you can inspect alongside the error map. **[Change the fit in the viewer](https://me-au.github.io/engineering-case-studies/geometry.html)** to see how a large local error can disappear into the average.
 
 [![Python tests](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml)
 
