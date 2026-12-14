@@ -1,6 +1,6 @@
 # Mesh Fit Diagnostics
 
-At GeMorph, I co-designed experiments in 3D facial modeling and built tools to evaluate reconstructions. An average can hide a local error, so I wanted a way to locate the exact point where two surfaces differ.
+My team at [GeMorph](https://github.com/Me-AU/GeMorph) was studying 3D facial shape. I worked on the experiments, geometry processing and the application that displayed the results. A single number for reconstruction error left me with a practical problem. Where should I look on the mesh?
 
 **Which vertex moved the most?** Compare two aligned OBJ meshes, measure displacement at corresponding vertices and export a CSV to locate the difference. I built this standalone example to illustrate a question from my [geometry work at GeMorph](https://github.com/Me-AU/GeMorph#how-the-work-fits-together).
 
