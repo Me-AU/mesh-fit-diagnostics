@@ -1,8 +1,10 @@
 # Mesh Fit Diagnostics
 
-My team at [GeMorph](https://github.com/Me-AU/GeMorph) was studying 3D facial shape. I worked on the experiments, geometry processing and the application that displayed the results. A single number for reconstruction error left me with a practical problem. Where should I look on the mesh?
+Our team at [GeMorph](https://github.com/Me-AU/GeMorph) needed to see where a 3D reconstruction departed from its reference. A mean displacement of 0.013 sounds small. On the synthetic surface below, the peak is nearly seventeen times that size.
 
-**Which vertex moved the most?** Compare two aligned OBJ meshes, measure displacement at corresponding vertices and export a CSV to locate the difference. I built this standalone example to illustrate a question from my [geometry work at GeMorph](https://github.com/Me-AU/GeMorph#how-the-work-fits-together).
+I built this Python tool to compare aligned OBJ meshes vertex by vertex and export the distances as a CSV. **[Change the shape in the interactive viewer](https://me-au.github.io/engineering-case-studies/geometry.html)** to see what moves the mean.
+
+[![Python tests](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml)
 
 ![A reference surface and its perturbed fit look similar at first glance. The bright spot on the error map identifies the displaced region.](assets/mesh-fit-preview.png)
 
