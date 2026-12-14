@@ -1,6 +1,6 @@
 # Mesh Fit Diagnostics
 
-I built this Python tool to show my [GeMorph](https://github.com/Me-AU/GeMorph) teammates exactly where a reconstructed surface departed from its reference.
+In our [GeMorph](https://github.com/Me-AU/GeMorph) reconstruction work, two surfaces could look alike while one small region was a poor fit. I built this Python tool to show my teammates which vertices accounted for the discrepancy. [See where this check fits in the research](https://me-au.github.io/engineering-case-studies/story-geomorph.html).
 
 Give it two aligned OBJ files with corresponding vertices. It measures each displacement and writes a CSV you can inspect alongside the error map. **[Change the fit in the viewer](https://me-au.github.io/engineering-case-studies/geometry.html)** to see how a large local error can disappear into the average.
 
@@ -36,7 +36,7 @@ python mesh_fit.py samples/reference.obj samples/reversed-face.obj
 
 Expect exit code `1` and `ordered face topology differs`. Comparing only coordinates would produce a reassuring zero even though the first triangle's winding changed.
 
-The tool checks vertex count and exact ordered face lists. It assumes the same frame, scale and vertex correspondence. You must align the meshes and establish correspondence separately. Run `python -m unittest discover -s tests` to check the fixtures and OBJ index handling.
+The tool checks vertex count and exact ordered face lists. There is a second question it cannot answer from those lists. Does vertex 5 refer to the same physical point on both surfaces? Establish that correspondence and align the frames and scale before interpreting displacement. Run `python -m unittest discover -s tests` to check the fixtures and OBJ index handling.
 
 ## Reproduce the figure
 
