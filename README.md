@@ -10,6 +10,14 @@ Give it two aligned OBJ files with corresponding vertices. It measures each disp
 
 *On this synthetic 1,089-point surface, the peak displacement is 0.22 while the mean is 0.013. Most vertices barely move, so the average hides the size of the local change.*
 
+## A reconstruction experiment
+
+I fitted a linear shape model on 128 generated surfaces, then tested how much detail survived compression on 32 unseen surfaces. With ten principal components, the model recovered just **10.0% of the height** of an added bump on average. The mean vertex error on those altered surfaces was only **0.0091 grid units**.
+
+[![Cross section of the first test mesh showing a missed peak alongside its localized error map](experiment/results.svg)](experiment/README.md)
+
+[Inspect the paired experiment, baseline and measurements](experiment/README.md) · [Read the Python implementation](experiment/reconstruct.py)
+
 ## Run it
 
 The CLI needs Python 3.10 or later and the standard library. From the repository root, compare the nine-point fixtures below. They use a smaller grid than the figure so you can check the arithmetic yourself.
