@@ -1,22 +1,55 @@
 # Mesh Fit Diagnostics
 
-In our [GeMorph](https://github.com/Me-AU/GeMorph) reconstruction work, two surfaces could look alike while one small region was a poor fit. I built this Python tool to show my teammates which vertices accounted for the discrepancy. [See where this check fits in the research](https://me-au.github.io/engineering-case-studies/story-geomorph.html).
+**3D reconstruction evaluation in Python**
 
-Give it two aligned OBJ files with corresponding vertices. It measures each displacement and writes a CSV you can inspect alongside the error map. **[Change the fit in the viewer](https://me-au.github.io/engineering-case-studies/geometry.html)** to see how a large local error can disappear into the average.
+I gave a shape model four more components. Its mean error fell on all 32 synthetic surfaces with an added feature. On **17 of those surfaces**, the largest error grew.
+
+I built geometry tools for our [GeMorph research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md) to locate the regions where reconstructions lost detail. This standalone Python tool compares two aligned OBJ files vertex by vertex. It reports summary statistics and writes each displacement to a CSV. [See the error map change in your browser](https://me-au.github.io/engineering-case-studies/geometry.html).
 
 [![Python tests](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml)
 
-![A reference surface and its perturbed fit look similar at first glance. The bright spot on the error map identifies the displaced region.](assets/mesh-fit-preview.png)
-
-*On this synthetic 1,089-point surface, the peak displacement is 0.22 while the mean is 0.013. Most vertices barely move, so the average hides the size of the local change.*
-
 ## A reconstruction experiment
 
-I fitted a linear shape model on 128 generated surfaces, then tested how much detail survived compression on 32 unseen surfaces. With ten principal components, the model recovered just **10.0% of the height** of an added bump on average. The mean vertex error on those altered surfaces was only **0.0091 grid units**.
+I fitted a linear shape model on 128 generated surfaces and added a narrow bump to copies of 32 held-out shapes. I compared two reconstructions of each altered shape, one with six principal components and one with ten.
 
-[![Cross section of the first test mesh showing a missed peak alongside its localized error map](experiment/results.svg)](experiment/README.md)
+[![Cross-section through the first test mesh. The ten-component reconstruction misses the peak. The map shows the error concentrated in a small region.](experiment/results.svg)](experiment/README.md)
 
-[Inspect the paired experiment, baseline and measurements](experiment/README.md) · [Read the Python implementation](experiment/reconstruct.py)
+| Across the 32 altered surfaces | Six components | Ten components |
+|---|---:|---:|
+| Mean vertex error, grid units | 0.0257 | 0.0091 |
+| Average of the maximum error on each surface, grid units | 0.1927 | 0.1958 |
+| Mean added height retained at the bump’s center | 7.2% | 10.0% |
+
+The ten-component model retained more of the added height on every surface. Even so, it recovered only a tenth of that height on average. If the feature matters, I would inspect where the error occurs before choosing a model on mean error alone.
+
+<details>
+<summary>Reproduce the 32 comparisons from the published CSV</summary>
+
+Run this from the repository root with Python 3.10 or later. It reads [the recorded measurements](experiment/errors.csv) and pairs the altered shapes by sample ID.
+
+~~~python
+import csv
+
+with open("experiment/errors.csv", newline="") as source:
+    rows = {(row["sample"], row["rank"]): row
+            for row in csv.DictReader(source) if row["group"] == "bump"}
+
+samples = {sample for sample, rank in rows}
+pairs = [(rows[sample, "6"], rows[sample, "10"]) for sample in samples]
+print(len(pairs))                                               # 32
+print(sum(float(b["mean"]) < float(a["mean"]) for a, b in pairs))  # 32
+print(sum(float(b["peak"]) > float(a["peak"]) for a, b in pairs))  # 17
+~~~
+
+</details>
+
+[Inspect the paired experiment, baseline and limitations](experiment/README.md) · [Read the Python implementation](experiment/reconstruct.py)
+
+### A controlled displacement check
+
+![A reference surface and its perturbed fit look similar at first glance. The bright spot on the error map identifies the displaced region.](assets/mesh-fit-preview.png)
+
+*For this separate check I introduced a known offset on a 1,089-point synthetic surface. Its peak displacement is 0.22 and its mean is 0.013. The bright patch marks the points I moved. These values describe the input to the check.*
 
 ## Run it
 
