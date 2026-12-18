@@ -2,9 +2,9 @@
 
 **3D reconstruction evaluation in Python**
 
-I gave a shape model four more components. Its mean error fell on all 32 synthetic surfaces with an added feature. On **17 of those surfaces**, the largest error grew.
+A smoother reconstruction can erase the feature you care about. On **17 of 32** synthetic surfaces, adding four principal components reduced mean error while increasing the worst error at a single vertex.
 
-I built geometry tools for our [GeMorph research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md) to locate the regions where reconstructions lost detail. This standalone Python tool compares two aligned OBJ files vertex by vertex. It reports summary statistics and writes each displacement to a CSV. [See the error map change in your browser](https://me-au.github.io/engineering-case-studies/geometry.html).
+I built geometry tools for our [GeMorph research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md) to locate the regions where reconstructions lost detail. With this standalone Python tool, you can compare two aligned OBJ meshes, read the summary statistics and export each vertex displacement to CSV. [See the error map change in your browser](https://me-au.github.io/engineering-case-studies/geometry.html).
 
 [![Python tests](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml)
 
