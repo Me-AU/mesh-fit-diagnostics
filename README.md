@@ -1,12 +1,10 @@
-# Mesh Fit Diagnostics · Mapping local errors in 3D reconstructions
+# Mesh Fit Diagnostics
 
-<a name="mesh-fit-diagnostics"></a>
+**3D reconstruction evaluation in Python**
 
-**Python tools for comparing aligned 3D meshes, vertex by vertex**
+Adding four principal components reduced average reconstruction error on **all 32 synthetic test surfaces**. On **17 of them**, the worst vertex error grew. Choosing a model by its average alone would have hidden that trade-off.
 
-A model can improve its overall fit while losing the feature you care about. In my reconstruction experiment, increasing the number of principal components from six to ten reduced average error on **all 32 synthetic surfaces**. The worst error grew on **17 of them**.
-
-I built error maps for [GeMorph’s 3D facial research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md) to see which regions lost detail. With this independent tool, you can compare two aligned OBJ meshes, inspect the largest displacement and export the error at each corresponding vertex as a CSV. [Explore a synthetic surface](https://me-au.github.io/engineering-case-studies/geometry.html).
+I built tools for [GeMorph’s 3D facial research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md) to locate the regions where a reconstruction lost detail. This standalone Python tool compares aligned OBJ meshes with corresponding vertices. Use the summary to compare fits, then export the per-vertex CSV to locate the largest deviations. [Explore a synthetic surface](https://me-au.github.io/engineering-case-studies/geometry.html).
 
 [![Python tests](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml)
 
