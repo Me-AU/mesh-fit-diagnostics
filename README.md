@@ -8,6 +8,8 @@ I built tools for [GeMorph’s 3D facial research](https://github.com/Me-AU/GeMo
 
 [![Python tests](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/mesh-fit-diagnostics/actions/workflows/tests.yml)
 
+**Why I built this test** · In [GeMorph’s DNA-to-Face study](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md#what-our-team-studied), we had to separate the shape we started with from what the model learned about a person. Here I can isolate a simpler question on synthetic surfaces. When the model sees the shape, which details survive compression?
+
 ## A reconstruction experiment
 
 I fitted a linear shape model on 128 generated surfaces and added a narrow bump to copies of 32 held-out shapes. I compared two reconstructions of each altered shape, one with six principal components and one with ten.
