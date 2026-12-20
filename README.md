@@ -2,6 +2,8 @@
 
 **3D reconstruction in Python · A reproducible test on synthetic surfaces**
 
+[See how corresponding points and surface errors work](https://me-au.github.io/engineering-case-studies/story-geomorph.html#mesh-lab). The illustration uses invented geometry. The experiment below measures error on a separate set of generated surfaces.
+
 Adding four principal components reduced average reconstruction error on **all 32 synthetic test surfaces**. On **17 of them**, the worst vertex error grew. If I had selected the model using average error alone, I would have missed the regions where the fit got worse.
 
 I built tools for [GeMorph’s 3D facial research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md) to locate the regions where a reconstruction lost detail. This standalone Python tool compares aligned OBJ meshes with corresponding vertices. Use the summary to compare fits, then export the per-vertex CSV to locate the largest deviations. [Explore a synthetic surface](https://me-au.github.io/engineering-case-studies/geometry.html).
