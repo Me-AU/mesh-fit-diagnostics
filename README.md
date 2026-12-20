@@ -1,6 +1,6 @@
 # Mesh Fit Diagnostics
 
-**3D reconstruction evaluation in Python**
+**3D reconstruction in Python · A reproducible test on synthetic surfaces**
 
 Adding four principal components reduced average reconstruction error on **all 32 synthetic test surfaces**. On **17 of them**, the worst vertex error grew. If I had selected the model using average error alone, I would have missed the regions where the fit got worse.
 
