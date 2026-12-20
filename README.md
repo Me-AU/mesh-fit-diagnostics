@@ -2,7 +2,7 @@
 
 **3D reconstruction evaluation in Python**
 
-Adding four principal components reduced average reconstruction error on **all 32 synthetic test surfaces**. On **17 of them**, the worst vertex error grew. Choosing a model by its average alone would have hidden that trade-off.
+Adding four principal components reduced average reconstruction error on **all 32 synthetic test surfaces**. On **17 of them**, the worst vertex error grew. If I had selected the model using average error alone, I would have missed the regions where the fit got worse.
 
 I built tools for [GeMorph’s 3D facial research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md) to locate the regions where a reconstruction lost detail. This standalone Python tool compares aligned OBJ meshes with corresponding vertices. Use the summary to compare fits, then export the per-vertex CSV to locate the largest deviations. [Explore a synthetic surface](https://me-au.github.io/engineering-case-studies/geometry.html).
 
